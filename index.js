@@ -1,8 +1,25 @@
-const http = require("http");
+const http = require('http');
+const fs = require('fs');
+const express = require('express');
+const app = express();
+const port = 8000;
 
-const myserver = http.createServer((_req , res) => {
-    console.log("server started");
-    res.end("hello from server");
+app.get( '/', (req , res) => {
+     return res.send("hello from home page")
 });
 
-myserver.listen(8000, () => console.log("server started!"));
+app.get('/about', (req, res) => {
+ return res.send("hello from about page")
+});
+
+
+
+// const myserver = http.createServer((req , res) => {
+//    const log = `${Date.now()}: ${res.url()} - New Req Received`;
+//     const data = fs.appendFile('log.txt', log);
+//     console.log(req.headers);
+//     res.end("hello from  server");
+// });
+
+const server = http.createServer(app);
+server.listen(port , () => console.log("server started"));
