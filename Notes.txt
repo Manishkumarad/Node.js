@@ -1,0 +1,2 @@
+*Nodejs Architecture notes
+client-----request------------>node.js server
